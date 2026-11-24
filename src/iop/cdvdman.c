@@ -142,12 +142,14 @@ static void read_worker(void *arg) {
         notify(FUNC_READ);
     }
 }
-/* CreateThread fails in interrupt context, where some sound drivers issue
-   their reads, so sceCdInit starts the worker ahead of time. */
+/* CreateThread fails in interrupt context, where some drivers issue their
+   reads (FlatOut 2's CDVDSTM starts its stream that way and never calls
+   sceCdInit), so the worker starts with the IOP's services. */
 static int start_worker(void) {
     if (worker <= 0) worker = ob_kernel_spawn(read_worker, 0, 10, 0x1000); /* also runs the user callback */
     return worker > 0;
 }
+void ob_iop_cdvdman_start(void) { start_worker(); }
 static int sceCdRead(uint32_t lba, uint32_t count, void *buffer, const struct read_mode *mode) {
     trace("read", lba, count, (uint32_t)(uintptr_t)buffer);
     trace("read mode/busy", mode ? *(const uint32_t *)(const void *)mode : 0xffffffffu, (uint32_t)busy, 0);

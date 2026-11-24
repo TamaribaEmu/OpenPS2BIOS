@@ -812,4 +812,5 @@ void ob_iop_rpc_reset(void) {
     ob_iop_sifrpc_init();
     ob_iop_fileio_init();
     ob_iop_cd_servers_init();
+    ob_iop_cdvdman_start();
 }

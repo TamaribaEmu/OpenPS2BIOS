@@ -85,6 +85,7 @@ void ob_iop_kernel_libraries_init(void);
 void ob_iop_kernel_reset(void);
 void ob_iop_dmacman_init(void);
 void ob_iop_cdvdman_init(void);
+void ob_iop_cdvdman_start(void); /* once threads can be created */
 void ob_iop_secrman_init(void);
 void ob_iop_timrman_init(void);
 int ob_intr_register(int irq, int (*handler)(void *), void *arg);

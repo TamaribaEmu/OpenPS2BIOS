@@ -29,6 +29,7 @@ void ob_iop_main(void) {
     ob_iop_kernel_init();
     ob_iop_fileio_init();
     ob_iop_cd_servers_init();
+    ob_iop_cdvdman_start();
     ob_iop_sif_init();
     ob_iop_disc_service();
 }
