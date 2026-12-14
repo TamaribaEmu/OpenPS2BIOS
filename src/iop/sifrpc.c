@@ -269,6 +269,7 @@ int ob_iop_rpc_server_join(int sid, void *(*func)(int fno, void *buf, int size),
 
 /* ---- sifcmd: commands ---- */
 static void sceSifInitCmd(void) {}
+static void sceSifExitCmd(void) {}
 static uint32_t sceSifGetSreg(int index) { return ob_iop_sif_sreg((unsigned)index, 0, 0); }
 static uint32_t sceSifSetSreg(int index, uint32_t value) {
     uint32_t old = ob_iop_sif_sreg((unsigned)index, 0, 0);
@@ -573,7 +574,7 @@ void ob_iop_sifrpc_init(void) {
     sifman.f[27] = FN(sceSifSetSubAddr);
     sifman.f[29] = FN(sceSifCheckInit);
     sifman.f[32] = FN(sceSifSetDmaIntr);
-    sifcmd.f[4] = FN(sceSifInitCmd);
+    sifcmd.f[4] = FN(sceSifInitCmd); sifcmd.f[5] = FN(sceSifExitCmd);
     sifcmd.f[6] = FN(sceSifGetSreg); sifcmd.f[7] = FN(sceSifSetSreg);
     sifcmd.f[8] = FN(sceSifSetCmdBuffer); sifcmd.f[9] = FN(sceSifSetSysCmdBuffer);
     sifcmd.f[10] = FN(sceSifAddCmdHandler); sifcmd.f[11] = FN(sceSifRemoveCmdHandler);
